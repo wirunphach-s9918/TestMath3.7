@@ -2,7 +2,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>สวนสนุกคูณหรรษา - เกมคณิตศาสตร์ ป.3</title>
+  <title>สวนสนุกคูณหรรษา ป.3 (ห้องเรียนครูตาว MEP)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&family=Mali:wght@500;700&display=swap" rel="stylesheet">
@@ -16,6 +16,7 @@
       --carnival-pink: #ec4899;
       --carnival-green: #22c55e;
       --carnival-purple: #8b5cf6;
+      --carnival-orange: #f97316;
       --cream: #fffbeb;
       --text-dark: #1e293b;
       --shadow: 0 8px 0 rgba(0, 0, 0, 0.14);
@@ -69,7 +70,7 @@
     header {
       position: relative;
       z-index: 10;
-      max-width: 1024px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 14px 18px;
       display: flex;
@@ -92,7 +93,7 @@
     }
 
     .brand h1 {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       color: var(--carnival-red);
       text-shadow: 1px 1px 0 #fde047;
     }
@@ -142,7 +143,7 @@
     main {
       position: relative;
       z-index: 5;
-      max-width: 1000px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 10px 18px 40px;
     }
@@ -183,20 +184,32 @@
     }
 
     .welcome-inner h2 {
-      font-size: 1.8rem;
+      font-size: 1.75rem;
       color: #b91c1c;
       margin-bottom: 6px;
     }
 
     .welcome-inner p {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: #475569;
+    }
+
+    .ipst-tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 2px solid #93c5fd;
+      border-radius: 999px;
+      padding: 3px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 8px;
     }
 
     /* Creator Credit Badge */
     .creator-badge {
       display: inline-block;
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 10px 22px;
       background: #ffffff;
       border: 3px solid #f59e0b;
@@ -218,25 +231,27 @@
       color: #334155;
     }
 
-    /* Park Map Grid (Attractions) */
+    /* Park Map Grid (4 Attractions) */
     .attractions-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
       margin-bottom: 24px;
     }
 
     .ride-card {
       background: white;
       border-radius: 26px;
-      padding: 22px 18px;
+      padding: 20px 16px;
       text-align: center;
       border: 5px solid;
       box-shadow: var(--shadow);
       cursor: pointer;
       transition: transform 0.2s, box-shadow 0.2s;
       position: relative;
-      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .ride-card:hover {
@@ -245,39 +260,42 @@
 
     .ride-card.ferris { border-color: var(--carnival-pink); background: linear-gradient(180deg, #fdf2f8 0%, #ffffff 60%); }
     .ride-card.coaster { border-color: var(--carnival-blue); background: linear-gradient(180deg, #eff6ff 0%, #ffffff 60%); }
+    .ride-card.balloon { border-color: var(--carnival-orange); background: linear-gradient(180deg, #fff7ed 0%, #ffffff 60%); }
     .ride-card.carousel { border-color: var(--carnival-purple); background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 60%); }
 
     .ride-emoji {
-      font-size: 4.2rem;
+      font-size: 3.8rem;
       display: inline-block;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       transition: transform 0.4s;
     }
 
     .ride-card.ferris:hover .ride-emoji { transform: rotate(45deg) scale(1.1); }
     .ride-card.coaster:hover .ride-emoji { transform: translateX(8px) scale(1.1); }
+    .ride-card.balloon:hover .ride-emoji { transform: scale(1.15) rotate(-8deg); }
     .ride-card.carousel:hover .ride-emoji { transform: translateY(-6px) scale(1.1); }
 
     .ride-badge {
       display: inline-block;
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: white;
       margin-bottom: 8px;
     }
     .ferris .ride-badge { background: var(--carnival-pink); }
     .coaster .ride-badge { background: var(--carnival-blue); }
+    .balloon .ride-badge { background: var(--carnival-orange); }
     .carousel .ride-badge { background: var(--carnival-purple); }
 
     .ride-card h3 {
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       margin-bottom: 8px;
     }
 
     .ride-card p {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: #64748b;
       margin-bottom: 16px;
       line-height: 1.45;
@@ -285,15 +303,16 @@
 
     .play-btn {
       display: inline-block;
-      padding: 10px 26px;
+      padding: 9px 20px;
       border-radius: 999px;
       font-weight: 700;
       color: white;
-      font-size: 1.05rem;
+      font-size: 1rem;
       box-shadow: 0 4px 0 rgba(0,0,0,0.2);
     }
     .ferris .play-btn { background: var(--carnival-pink); }
     .coaster .play-btn { background: var(--carnival-blue); }
+    .balloon .play-btn { background: var(--carnival-orange); }
     .carousel .play-btn { background: var(--carnival-purple); }
 
     /* Bottom Action Row */
@@ -310,7 +329,7 @@
       border-radius: 20px;
       padding: 14px 24px;
       font-family: inherit;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: var(--shadow);
@@ -330,7 +349,7 @@
       border: 6px solid var(--carnival-yellow);
       box-shadow: var(--shadow);
       padding: 22px;
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
     }
 
@@ -432,7 +451,7 @@
       background: var(--cream);
       border: 3px solid #fde68a;
       border-radius: 22px;
-      padding: 24px 18px;
+      padding: 22px 18px;
       text-align: center;
       margin-bottom: 18px;
       position: relative;
@@ -446,15 +465,26 @@
     }
 
     .question-text {
-      font-size: 2.5rem;
+      font-size: 2.35rem;
       font-weight: 700;
       color: #1e293b;
       line-height: 1.3;
     }
 
+    .question-text .blank-box {
+      display: inline-block;
+      min-width: 58px;
+      padding: 0 10px;
+      border: 3px dashed #f97316;
+      background: #fff7ed;
+      color: #ea580c;
+      border-radius: 12px;
+      margin: 0 4px;
+    }
+
     .question-text.word-problem {
-      font-size: 1.35rem;
-      line-height: 1.6;
+      font-size: 1.25rem;
+      line-height: 1.65;
       text-align: left;
       background: white;
       padding: 16px;
@@ -462,11 +492,30 @@
       border: 2px solid #fed7aa;
     }
 
+    .tool-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
     .hint-toggle-btn {
-      margin-top: 12px;
       background: #fff7ed;
       border: 2px solid #fb923c;
       color: #c2410c;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .scratch-toggle-btn {
+      background: #eff6ff;
+      border: 2px solid #60a5fa;
+      color: #1d4ed8;
       padding: 6px 14px;
       border-radius: 999px;
       font-family: inherit;
@@ -481,30 +530,62 @@
       background: #ecfdf5;
       border: 2px dashed #34d399;
       border-radius: 14px;
-      padding: 12px;
-      font-size: 1rem;
+      padding: 12px 14px;
+      font-size: 0.98rem;
       color: #065f46;
-      text-align: center;
+      text-align: left;
+      line-height: 1.55;
     }
     .hint-box.show {
       display: block;
       animation: popIn 0.25s ease;
     }
 
-    /* Visual Dots inside hint */
-    .dot-groups {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 8px;
+    /* Scratchpad Box */
+    .scratchpad-box {
+      display: none;
+      margin-top: 12px;
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: 16px;
+      padding: 10px;
+      text-align: center;
     }
-    .dot-group {
-      background: white;
-      border: 2px solid #6ee7b7;
-      border-radius: 10px;
-      padding: 4px 8px;
-      font-size: 0.9rem;
+    .scratchpad-box.show {
+      display: block;
+      animation: popIn 0.25s ease;
+    }
+    .scratchpad-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+      color: #475569;
+      font-weight: 600;
+    }
+    .clear-pad-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #scratch-canvas {
+      width: 100%;
+      height: 190px;
+      background-color: #f8fafc;
+      background-image: linear-gradient(#e2e8f0 1px, transparent 1px),
+                        linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      cursor: crosshair;
+      touch-action: none;
     }
 
     /* Answer Choices */
@@ -520,7 +601,7 @@
       border-radius: 20px;
       padding: 16px 12px;
       font-family: inherit;
-      font-size: 1.7rem;
+      font-size: 1.55rem;
       font-weight: 700;
       color: #1e40af;
       cursor: pointer;
@@ -571,7 +652,7 @@
       border-radius: 16px;
       text-align: center;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       display: none;
     }
     .feedback-banner.ok { display: block; background: #dcfce7; color: #166534; border: 2px solid #4ade80; }
@@ -642,7 +723,7 @@
       box-shadow: 0 5px 0 #1d4ed8;
     }
 
-    /* PRIZE SHOP & MULTIPLICATION CHART MODALS */
+    /* MODALS */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -771,7 +852,6 @@
       color: #334155;
     }
 
-    /* Confetti canvas */
     #confetti-canvas {
       position: fixed;
       inset: 0;
@@ -781,8 +861,8 @@
 
     @media (max-width: 600px) {
       .brand h1 { font-size: 1.05rem; }
-      .question-text { font-size: 2rem; }
-      .choice-btn { font-size: 1.4rem; padding: 14px 8px; }
+      .question-text { font-size: 1.85rem; }
+      .choice-btn { font-size: 1.3rem; padding: 14px 8px; }
       .mult-list { grid-template-columns: 1fr; }
     }
   </style>
@@ -796,7 +876,7 @@
   <header>
     <div class="brand" onclick="goHome()">
       <span style="font-size: 1.8rem;">🎪</span>
-      <h1>สวนสนุกคูณหรรษา ป.3</h1>
+      <h1>สวนสนุกคูณหรรษา ป.3 (สสวท.)</h1>
     </div>
 
     <div class="hud-group">
@@ -819,8 +899,9 @@
     <section id="home-screen" class="screen active">
       <div class="welcome-banner">
         <div class="welcome-inner">
+          <div class="ipst-tag">📘 หลักสูตร สสวท. คณิตศาสตร์ ป.3 (ฉบับปรับปรุง 2560)</div>
           <h2>🎡 ยินดีต้อนรับสู่สวนสนุกแห่งการคูณ! 🎢</h2>
-          <p>เลือกเครื่องเล่นที่อยากสนุก ตอบคำถามการคูณให้ถูกต้องเพื่อสะสม <strong>ตั๋วทอง 🎟️</strong> ไปแลกของรางวัลกันเลย!</p>
+          <p>ตะลุยทั้ง 4 เครื่องเล่น ฝึกคูณเลขถึงหลักพัน 2 หลัก×2 หลัก หาตัวไม่ทราบค่า และโจทย์ 2 ขั้นตอน เพื่อสะสม <strong>ตั๋วทอง 🎟️</strong> แลกของรางวัล!</p>
           <div class="creator-badge">
             <div class="creator-name">👩‍🏫 จัดทำโดย นางวิรัลพัชษ์ สว่างเดือน</div>
             <div class="creator-role">ครูผู้สอน วิชาคณิตศาสตร์ สาย MEP</div>
@@ -831,28 +912,45 @@
       <div class="attractions-grid">
         <!-- Ride 1 -->
         <div class="ride-card ferris" onclick="startGame('ferris')">
-          <div class="ride-emoji">🎡</div>
-          <div><span class="ride-badge">ด่านที่ 1 • พื้นฐาน</span></div>
-          <h3>ชิงช้าสวรรค์สูตรคูณ</h3>
-          <p>ฝึกท่องและหาผลคูณแม่ 2 ถึง แม่ 9<br>(1 หลัก × 1 หลัก) หมุนเพลินจำแม่น!</p>
+          <div>
+            <div class="ride-emoji">🎡</div>
+            <div><span class="ride-badge">ด่านที่ 1 • พื้นฐาน ป.3</span></div>
+            <h3>ชิงช้าสวรรค์หลักร้อย-พัน</h3>
+            <p>คูณ 1 หลักกับ 100–9,000 และคูณเลข 2–3 หลักแบบมีการทด (เช่น 246 × 4)</p>
+          </div>
           <span class="play-btn">ขึ้นชิงช้าสวรรค์!</span>
         </div>
 
         <!-- Ride 2 -->
         <div class="ride-card coaster" onclick="startGame('coaster')">
-          <div class="ride-emoji">🎢</div>
-          <div><span class="ride-badge">ด่านที่ 2 • ท้าทาย</span></div>
-          <h3>รถไฟเหาะเลขสองหลัก</h3>
-          <p>ตะลุยการคูณเลข 2 หลัก กับ 1 หลัก<br>และการคูณด้วย 10, 20, ..., 90</p>
+          <div>
+            <div class="ride-emoji">🎢</div>
+            <div><span class="ride-badge">ด่านที่ 2 • ท้าทาย สสวท.</span></div>
+            <h3>รถไฟเหาะ 4 หลัก &amp; 2×2 หลัก</h3>
+            <p>คูณ 1 หลักกับเลข 4 หลัก และคูณเลข 2 หลักกับ 2 หลัก (เช่น 34 × 25)</p>
+          </div>
           <span class="play-btn">ซิ่งรถไฟเหาะ!</span>
         </div>
 
         <!-- Ride 3 -->
+        <div class="ride-card balloon" onclick="startGame('balloon')">
+          <div>
+            <div class="ride-emoji">🎯</div>
+            <div><span class="ride-badge">ด่านที่ 3 • ตัวชี้วัดสำคัญ</span></div>
+            <h3>ปาโป่งหาตัวไม่ทราบค่า</h3>
+            <p>หาจำนวนที่หายไปในประโยคสัญลักษณ์ (เช่น 8 × ⬜ = 560, ⬜ × 15 = 300)</p>
+          </div>
+          <span class="play-btn">ปาโป่งเลย!</span>
+        </div>
+
+        <!-- Ride 4 -->
         <div class="ride-card carousel" onclick="startGame('carousel')">
-          <div class="ride-emoji">🎠</div>
-          <div><span class="ride-badge">ด่านที่ 3 • นักคิด</span></div>
-          <h3>ม้าหมุนโจทย์หรรษา</h3>
-          <p>แก้โจทย์ปัญหาการคูณในสวนสนุก<br>ทั้งเรื่องตั๋ว ขนม และที่นั่งเครื่องเล่น</p>
+          <div>
+            <div class="ride-emoji">🎠</div>
+            <div><span class="ride-badge">ด่านที่ 4 • วิเคราะห์โจทย์</span></div>
+            <h3>ม้าหมุนโจทย์ 1–2 ขั้นตอน</h3>
+            <p>แก้โจทย์ปัญหาการคูณ 1 ขั้นตอนเลขหลักร้อย-พัน และโจทย์ 2 ขั้นตอน (+, −, ×)</p>
+          </div>
           <span class="play-btn">ขี่ม้าหมุนเลย!</span>
         </div>
       </div>
@@ -887,11 +985,23 @@
         </div>
 
         <div class="question-area">
-          <div class="question-label" id="question-label">ชิงช้าสวรรค์สูตรคูณ</div>
-          <div class="question-text" id="question-text">6 × 7 = ?</div>
+          <div class="question-label" id="question-label">ชิงช้าสวรรค์หลักร้อย-พัน</div>
+          <div class="question-text" id="question-text">246 × 4 = ?</div>
 
-          <button class="hint-toggle-btn" onclick="toggleHint()">🔍 ขอตัวช่วยคิดเลข</button>
+          <div class="tool-buttons">
+            <button class="hint-toggle-btn" onclick="toggleHint()">🔍 ขอตัวช่วยวิธีคิด</button>
+            <button class="scratch-toggle-btn" onclick="toggleScratchpad()">✏️ กระดาษทดเลข</button>
+          </div>
+
           <div class="hint-box" id="hint-box"></div>
+
+          <div class="scratchpad-box" id="scratchpad-box">
+            <div class="scratchpad-header">
+              <span>✏️ เขียนตั้งคูณทดเลขตรงนี้ได้เลย</span>
+              <button class="clear-pad-btn" onclick="clearScratchpad()">🧹 ล้างกระดาษ</button>
+            </div>
+            <canvas id="scratch-canvas"></canvas>
+          </div>
         </div>
 
         <div class="choices-grid" id="choices-grid"></div>
@@ -914,7 +1024,7 @@
             <div class="lbl">ตอบถูก</div>
           </div>
           <div class="stat-box">
-            <div class="num" id="res-tickets">+80 🎟️</div>
+            <div class="num" id="res-tickets">+120 🎟️</div>
             <div class="lbl">ตั๋วที่ได้รับ</div>
           </div>
         </div>
@@ -955,7 +1065,7 @@
 
   <script>
     // ---------- STATE & STORAGE ----------
-    const STORAGE_KEY = 'math_park_p3_save';
+    const STORAGE_KEY = 'math_park_p3_ipst_save';
     let state = {
       tickets: 0,
       ownedPrizes: [],
@@ -963,12 +1073,12 @@
     };
 
     const PRIZES = [
-      { id: 'cotton', name: 'สายไหมสีรุ้ง', icon: '🍭', price: 40 },
-      { id: 'popcorn', name: 'ป๊อปคอร์นเนยหอม', icon: '🍿', price: 60 },
-      { id: 'balloon', name: 'ลูกโป่งสวรรค์', icon: '🎈', price: 80 },
-      { id: 'bear', name: 'ตุ๊กตาหมีนักคูณ', icon: '🧸', price: 120 },
-      { id: 'dino', name: 'ไดโนเสาร์ตัวจิ๋ว', icon: '🦖', price: 160 },
-      { id: 'crown', name: 'มงกุฎเจ้าแห่งการคูณ', icon: '👑', price: 220 }
+      { id: 'cotton', name: 'สายไหมสีรุ้ง', icon: '🍭', price: 60 },
+      { id: 'popcorn', name: 'ป๊อปคอร์นเนยหอม', icon: '🍿', price: 90 },
+      { id: 'balloon', name: 'ลูกโป่งสวรรค์', icon: '🎈', price: 120 },
+      { id: 'bear', name: 'ตุ๊กตาหมีนักคูณ', icon: '🧸', price: 180 },
+      { id: 'dino', name: 'ไดโนเสาร์ตัวจิ๋ว', icon: '🦖', price: 240 },
+      { id: 'crown', name: 'มงกุฎเจ้าแห่งการคูณ', icon: '👑', price: 320 }
     ];
 
     let currentMode = 'ferris';
@@ -979,6 +1089,10 @@
     let earnedTickets = 0;
     let isLocked = false;
     const TOTAL_QUESTIONS = 8;
+
+    function fmt(n) {
+      return Number(n).toLocaleString('en-US');
+    }
 
     function loadState() {
       try {
@@ -998,7 +1112,7 @@
     }
 
     function updateHUD() {
-      document.getElementById('ticket-count').textContent = state.tickets;
+      document.getElementById('ticket-count').textContent = fmt(state.tickets);
       document.getElementById('prize-count').textContent = state.ownedPrizes.length;
       document.getElementById('shop-badge-count').textContent = `${state.ownedPrizes.length}/${PRIZES.length}`;
       document.getElementById('sound-toggle').textContent = state.soundOn ? '🔊 เสียง: เปิด' : '🔇 เสียง: ปิด';
@@ -1076,7 +1190,7 @@
       showScreen('home-screen');
     }
 
-    // ---------- QUESTION GENERATORS (GRADE 3 THAI CURRICULUM) ----------
+    // ---------- SMART DISTRACTORS GENERATOR (IPST LEVEL) ----------
     function rand(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
     }
@@ -1085,174 +1199,415 @@
       return [...arr].sort(() => Math.random() - 0.5);
     }
 
-    function makeChoices(correctAns, type) {
+    function makeChoices(correctAns) {
       const set = new Set([correctAns]);
+
+      // Smart candidates: keep the same last digit (carrying errors, zero-count errors)
+      const candidates = [];
+      if (correctAns >= 100) {
+        candidates.push(correctAns + 10, correctAns - 10, correctAns + 20, correctAns - 20);
+        candidates.push(correctAns + 100, correctAns - 100, correctAns + 200, correctAns - 200);
+      }
+      if (correctAns >= 1000) {
+        candidates.push(correctAns + 1000, correctAns - 1000);
+      }
+      if (correctAns % 10 === 0 && correctAns >= 100) {
+        candidates.push(correctAns / 10);
+        if (correctAns * 10 <= 99999) candidates.push(correctAns * 10);
+      }
+      if (correctAns < 100) {
+        candidates.push(correctAns + 10, correctAns - 10, correctAns + 2, correctAns - 2, correctAns + 4, correctAns - 4);
+      }
+
+      shuffle(candidates).forEach(val => {
+        if (set.size < 4 && Number.isInteger(val) && val > 0 && val !== correctAns) {
+          set.add(val);
+        }
+      });
+
       let guard = 0;
-      while (set.size < 4 && guard < 50) {
+      while (set.size < 4 && guard < 60) {
         guard++;
-        let fake;
-        const r = Math.random();
-        if (type === 'basic') {
-          const offset = rand(-6, 6);
-          fake = correctAns + (offset === 0 ? 2 : offset);
-        } else {
-          if (r < 0.35) fake = correctAns + rand(-2, 2) * 10;
-          else if (r < 0.7) fake = correctAns + rand(-5, 5);
-          else fake = correctAns + rand(1, 3) * 10 + rand(-3, 3);
-        }
-        if (fake > 0 && fake !== correctAns) {
-          set.add(fake);
-        }
+        const step = correctAns >= 1000 ? rand(1, 5) * 100 : (correctAns >= 100 ? rand(1, 5) * 10 : rand(1, 6));
+        const fake = Math.random() < 0.5 ? correctAns + step : correctAns - step;
+        if (fake > 0 && fake !== correctAns) set.add(fake);
       }
+
       while (set.size < 4) {
-        set.add(correctAns + set.size * 3);
+        set.add(correctAns + set.size * 10);
       }
+
       return shuffle(Array.from(set));
     }
 
+    // ---------- QUESTION GENERATORS (สสวท. ป.3) ----------
+    // ด่าน 1: ชิงช้าสวรรค์หลักร้อย-พัน (คูณ 100-9,000 และ 1 หลัก × 2-3 หลัก มีตัวทด)
     function generateFerrisQuestions() {
       const qs = [];
-      const used = new Set();
-      while (qs.length < TOTAL_QUESTIONS) {
-        const a = rand(2, 9);
-        const b = rand(2, 9);
-        const key = `${a}x${b}`;
-        if (used.has(key)) continue;
-        used.add(key);
-        const ans = a * b;
+      for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+        if (i < 2) {
+          // 1-digit x multiples of 100 or 1,000
+          const isThousand = i === 1;
+          const base = rand(2, 9);
+          const mult = isThousand ? rand(2, 9) * 1000 : rand(2, 9) * 100;
+          const swap = Math.random() < 0.5;
+          const a = swap ? mult : base;
+          const b = swap ? base : mult;
+          const ans = a * b;
+          const small = (mult / (isThousand ? 1000 : 100)) * base;
+          const zeros = isThousand ? 3 : 2;
 
-        let groupsHTML = '<div class="dot-groups">';
-        for (let i = 0; i < a; i++) {
-          groupsHTML += `<div class="dot-group">${'🟡'.repeat(b)}</div>`;
+          qs.push({
+            label: '🎡 ด่านที่ 1 • คูณด้วยพหุคูณของ 100 และ 1,000',
+            textHTML: `${fmt(a)} × ${fmt(b)} = ?`,
+            isWord: false,
+            answer: ans,
+            choices: makeChoices(ans),
+            hint: `<strong>วิธีคิดแบบ สสวท.:</strong><br>1) นำเลขโดดที่ไม่ใช่ 0 มาคูณกันก่อน: <strong>${mult / (isThousand ? 1000 : 100)} × ${base} = ${small}</strong><br>2) เติม 0 ต่อท้าย <strong>${zeros} ตัว</strong> จะได้ <strong>${fmt(ans)}</strong>`
+          });
+        } else if (i < 5) {
+          // 1-digit x 2-digit (with carrying)
+          const big = rand(24, 98);
+          const small = rand(3, 9);
+          const swap = Math.random() < 0.5;
+          const a = swap ? small : big;
+          const b = swap ? big : small;
+          const ans = a * b;
+          const tens = Math.floor(big / 10) * 10;
+          const ones = big % 10;
+
+          qs.push({
+            label: '🎡 ด่านที่ 1 • การคูณ 1 หลักกับ 2 หลัก (มีการทด)',
+            textHTML: `${fmt(a)} × ${fmt(b)} = ?`,
+            isWord: false,
+            answer: ans,
+            choices: makeChoices(ans),
+            hint: `<strong>ตั้งคูณหรือแยกตามค่าประจำหลัก:</strong><br>• หลักหน่วย: <strong>${ones} × ${small} = ${ones * small}</strong> (ใส่หลักหน่วย ทดหลักสิบ)<br>• หลักสิบ: <strong>${tens} × ${small} = ${fmt(tens * small)}</strong><br>• รวมผลคูณ: ${fmt(tens * small)} + ${ones * small} = <strong>${fmt(ans)}</strong>`
+          });
+        } else {
+          // 1-digit x 3-digit (with carrying)
+          const big = rand(125, 895);
+          const small = rand(3, 9);
+          const swap = Math.random() < 0.5;
+          const a = swap ? small : big;
+          const b = swap ? big : small;
+          const ans = a * b;
+          const h = Math.floor(big / 100) * 100;
+          const t = Math.floor((big % 100) / 10) * 10;
+          const o = big % 10;
+
+          qs.push({
+            label: '🎡 ด่านที่ 1 • การคูณ 1 หลักกับ 3 หลัก (มีการทด)',
+            textHTML: `${fmt(a)} × ${fmt(b)} = ?`,
+            isWord: false,
+            answer: ans,
+            choices: makeChoices(ans),
+            hint: `<strong>คูณทีละหลักจากขวาไปซ้าย (อย่าลืมตัวทด!):</strong><br>• ${h} × ${small} = ${fmt(h * small)}<br>• ${t} × ${small} = ${fmt(t * small)}<br>• ${o} × ${small} = ${o * small}<br>นำมารวมกันได้ <strong>${fmt(ans)}</strong>`
+          });
         }
-        groupsHTML += '</div>';
-
-        const addSeq = Array(a).fill(b).join(' + ');
-        qs.push({
-          label: '🎡 ชิงช้าสวรรค์สูตรคูณ (แม่ 2-9)',
-          text: `${a} × ${b} = ?`,
-          isWord: false,
-          answer: ans,
-          choices: makeChoices(ans, 'basic'),
-          hint: `<strong>${a} × ${b}</strong> หมายถึง <strong>${a} กลุ่มของ ${b}</strong><br>หรือนำมาบวกกัน: ${addSeq}${groupsHTML}`
-        });
       }
       return qs;
     }
 
+    // ด่าน 2: รถไฟเหาะ 4 หลัก & 2 หลัก × 2 หลัก
     function generateCoasterQuestions() {
       const qs = [];
       for (let i = 0; i < TOTAL_QUESTIONS; i++) {
-        let a, b, hint;
         if (i < 3) {
+          // 1-digit x 4-digit (result <= 99,999)
+          const big = rand(1054, 8965);
+          const small = rand(2, 9);
+          const swap = Math.random() < 0.4;
+          const a = swap ? small : big;
+          const b = swap ? big : small;
+          const ans = a * b;
+
+          const th = Math.floor(big / 1000) * 1000;
+          const rest = big % 1000;
+
+          qs.push({
+            label: '🎢 ด่านที่ 2 • การคูณ 1 หลักกับ 4 หลัก',
+            textHTML: `${fmt(a)} × ${fmt(b)} = ?`,
+            isWord: false,
+            answer: ans,
+            choices: makeChoices(ans),
+            hint: `<strong>ตั้งคูณเลข 4 หลัก:</strong><br>คูณตั้งแต่หลักหน่วย → สิบ → ร้อย → พัน ตามลำดับ<br>(เช็กหลักพันคร่าว ๆ: ${fmt(th)} × ${small} = ${fmt(th * small)} บวกกับ ${rest} × ${small} = ${fmt(rest * small)})`
+          });
+        } else if (i < 5) {
+          // 2-digit x multiple of 10
+          const a = rand(14, 78);
           const tens = rand(2, 9) * 10;
-          const single = rand(2, 9);
-          if (Math.random() < 0.5) { a = tens; b = single; }
-          else { a = single; b = tens; }
-          const small = (tens / 10) * single;
-          hint = `เคล็ดลับการคูณด้วยพหุคูณของ 10:<br>นำ <strong>${tens / 10} × ${single} = ${small}</strong> แล้วเติม 0 ต่อท้าย 1 ตัว ได้ <strong>${small}0</strong>`;
+          const ans = a * tens;
+          const step1 = a * (tens / 10);
+
+          qs.push({
+            label: '🎢 ด่านที่ 2 • เลข 2 หลักคูณพหุคูณของ 10',
+            textHTML: `${a} × ${tens} = ?`,
+            isWord: false,
+            answer: ans,
+            choices: makeChoices(ans),
+            hint: `<strong>วิธีคิดลัด สสวท.:</strong><br>1) หา <strong>${a} × ${tens / 10} = ${fmt(step1)}</strong><br>2) แล้วเติม 0 ต่อท้าย 1 ตัว ได้ <strong>${fmt(ans)}</strong>`
+          });
         } else {
-          a = rand(12, 49);
-          b = rand(2, 9);
-          const tensPart = Math.floor(a / 10) * 10;
-          const onesPart = a % 10;
-          hint = `แยกคิดทีละหลัก:<br>หลักสิบ: <strong>${tensPart} × ${b} = ${tensPart * b}</strong><br>หลักหน่วย: <strong>${onesPart} × ${b} = ${onesPart * b}</strong><br>แล้วนำคำตอบทั้งสองมารวมกัน!`;
+          // 2-digit x 2-digit
+          const a = rand(16, 68);
+          const b = rand(13, 47);
+          const ans = a * b;
+          const bTens = Math.floor(b / 10) * 10;
+          const bOnes = b % 10;
+
+          qs.push({
+            label: '🎢 ด่านที่ 2 • การคูณเลข 2 หลักกับ 2 หลัก',
+            textHTML: `${a} × ${b} = ?`,
+            isWord: false,
+            answer: ans,
+            choices: makeChoices(ans),
+            hint: `<strong>วิธีตั้งคูณ 2 บรรทัด (สสวท.):</strong><br>• บรรทัดที่ 1 (คูณหลักหน่วย): ${a} × ${bOnes} = <strong>${fmt(a * bOnes)}</strong><br>• บรรทัดที่ 2 (คูณหลักสิบ): ${a} × ${bTens} = <strong>${fmt(a * bTens)}</strong><br>• นำผลคูณทั้ง 2 บรรทัดมาบวกกัน!`
+          });
         }
-        const ans = a * b;
+      }
+      return qs;
+    }
+
+    // ด่าน 3: ปาโป่งหาตัวไม่ทราบค่า (Missing Value)
+    function generateBalloonQuestions() {
+      const qs = [];
+      for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+        let a, b, ans, textHTML, hint;
+
+        if (i < 2) {
+          // Multiply by 100 or 1000 missing
+          const single = rand(3, 9);
+          const mult = Math.random() < 0.5 ? rand(2, 9) * 100 : rand(2, 9) * 1000;
+          const prod = single * mult;
+          if (Math.random() < 0.5) {
+            ans = mult;
+            textHTML = `${single} × <span class="blank-box">⬜</span> = ${fmt(prod)}`;
+            hint = `ดูจำนวนเลข 0 และสูตรคูณแม่ ${single}:<br>${single} คูณอะไรได้ ${prod / (mult >= 1000 ? 1000 : 100)} แล้วเติม 0 อีก ${mult >= 1000 ? 3 : 2} ตัว?`;
+          } else {
+            ans = single;
+            textHTML = `<span class="blank-box">⬜</span> × ${fmt(mult)} = ${fmt(prod)}`;
+            hint = `ตัด 0 ออกทั้งสองข้างชั่วคราว:<br>อะไรคูณ ${mult / (mult >= 1000 ? 1000 : 100)} แล้วได้ ${prod / (mult >= 1000 ? 1000 : 100)}?`;
+          }
+        } else if (i < 5) {
+          // 1-digit x 2-digit missing
+          const single = rand(3, 9);
+          const twoDigit = rand(12, 65);
+          const prod = single * twoDigit;
+
+          if (i % 2 === 0) {
+            ans = twoDigit;
+            textHTML = `${single} × <span class="blank-box">⬜</span> = ${fmt(prod)}`;
+            hint = `ใช้ความสัมพันธ์ของการคูณและการหาร:<br>หาได้จาก <strong>${fmt(prod)} ÷ ${single}</strong><br>(ลองดู: ${single} × ${Math.floor(twoDigit / 10) * 10} = ${single * Math.floor(twoDigit / 10) * 10} ขาดอีก ${prod - single * Math.floor(twoDigit / 10) * 10})`;
+          } else {
+            ans = single;
+            textHTML = `<span class="blank-box">⬜</span> × ${twoDigit} = ${fmt(prod)}`;
+            hint = `ลองประมาณค่าและเช็กหลักหน่วย:<br>อะไรคูณกับ ${twoDigit} ได้ ${fmt(prod)}? (ลองนำ ${fmt(prod)} ÷ ${twoDigit})`;
+          }
+        } else {
+          // 2-digit x 2-digit or 10-multiple missing
+          const factor1 = rand(12, 35);
+          const factor2 = i === 5 ? rand(2, 6) * 10 : rand(11, 24);
+          const prod = factor1 * factor2;
+          ans = factor2;
+          textHTML = `${factor1} × <span class="blank-box">⬜</span> = ${fmt(prod)}`;
+          hint = `หาค่าตัวไม่ทราบค่าจาก <strong>${fmt(prod)} ÷ ${factor1}</strong><br>หรือสังเกตเลขหลักหน่วยและลองนำตัวเลือกไปคูณกับ ${factor1} เพื่อตรวจสอบ!`;
+        }
+
         qs.push({
-          label: '🎢 รถไฟเหาะเลขสองหลัก',
-          text: `${a} × ${b} = ?`,
+          label: '🎯 ด่านที่ 3 • หาค่าของตัวไม่ทราบค่าในประโยคสัญลักษณ์',
+          textHTML,
           isWord: false,
           answer: ans,
-          choices: makeChoices(ans, 'twoDigit'),
+          choices: makeChoices(ans),
           hint
         });
       }
       return qs;
     }
 
+    // ด่าน 4: ม้าหมุนโจทย์ปัญหา สสวท. (1 ขั้นตอนเลขใหญ่ & 2 ขั้นตอน)
     function generateCarouselQuestions() {
-      const templates = [
+      // Pool 1: โจทย์ 1 ขั้นตอน ระดับ ป.3 (2-4 หลัก)
+      const oneStepTemplates = [
         () => {
-          const cars = rand(4, 9);
-          const seats = rand(3, 6);
+          const price = rand(145, 380);
+          const qty = rand(4, 9);
+          const ans = price * qty;
           return {
-            text: `รถไฟจิ๋วในสวนสนุกมี ${cars} โบกี้ แต่ละโบกี้นั่งได้ ${seats} คน รถไฟจิ๋วขบวนนี้รับผู้โดยสารได้ทั้งหมดกี่คน?`,
-            a: cars, b: seats, unit: 'คน'
+            text: `บัตรเล่นเครื่องเล่นแบบเหมาทั้งวันราคาใบละ ${fmt(price)} บาท ถ้าครอบครัวหนึ่งซื้อบัตร ${qty} ใบ ต้องจ่ายเงินทั้งหมดกี่บาท?`,
+            ans, unit: 'บาท',
+            hint: `<strong>ประโยคสัญลักษณ์:</strong> ${fmt(price)} × ${qty} = ⬜<br>นำราคาต่อใบคูณด้วยจำนวนใบ`
           };
         },
         () => {
-          const kids = rand(3, 8);
-          const price = rand(12, 25);
+          const rows = rand(18, 35);
+          const seats = rand(12, 24);
+          const ans = rows * seats;
           return {
-            text: `ตั๋วเข้าบ้านผีสิงราคาใบละ ${price} บาท ถ้าเพื่อน ๆ ${kids} คนซื้อตั๋วคนละ 1 ใบ ต้องจ่ายเงินทั้งหมดกี่บาท?`,
-            a: kids, b: price, unit: 'บาท'
+            text: `โรงละครสัตว์ในสวนสนุกจัดเก้าอี้ไว้ ${rows} แถว แถวละ ${seats} ตัว โรงละครสัตว์แห่งนี้มีเก้าอี้ทั้งหมดกี่ตัว?`,
+            ans, unit: 'ตัว',
+            hint: `<strong>ประโยคสัญลักษณ์:</strong> ${rows} × ${seats} = ⬜<br>เป็นการคูณเลข 2 หลักกับ 2 หลัก`
           };
         },
         () => {
-          const boxes = rand(3, 7);
-          const items = rand(6, 12);
+          const rev = rand(1250, 3450);
+          const days = rand(3, 7);
+          const ans = rev * days;
           return {
-            text: `ร้านขนมขายป๊อปคอร์นได้ ${boxes} ถาด ถาดละ ${items} กล่อง ร้านค้าขายป๊อปคอร์นได้ทั้งหมดกี่กล่อง?`,
-            a: boxes, b: items, unit: 'กล่อง'
+            text: `ร้านขายของที่ระลึกในสวนสนุกมีรายได้เฉลี่ยวันละ ${fmt(rev)} บาท ในเวลา ${days} วัน ร้านค้าจะมีรายได้ทั้งหมดกี่บาท?`,
+            ans, unit: 'บาท',
+            hint: `<strong>ประโยคสัญลักษณ์:</strong> ${fmt(rev)} × ${days} = ⬜<br>คูณเลข 4 หลักด้วย ${days}`
           };
         },
         () => {
-          const rounds = rand(4, 9);
-          const horses = rand(6, 9);
+          const perBox = rand(24, 48);
+          const boxes = rand(15, 28);
+          const ans = perBox * boxes;
           return {
-            text: `ม้าหมุน 1 รอบ มีเด็กขึ้นขี่ ${horses} คน ถ้าม้าหมุนหมุนทั้งหมด ${rounds} รอบ โดยมีคนเต็มทุกรอบ จะมีเด็กได้ขี่ม้าหมุนทั้งหมดกี่คน?`,
-            a: rounds, b: horses, unit: 'คน'
-          };
-        },
-        () => {
-          const bags = rand(5, 9);
-          const balloons = rand(10, 15);
-          return {
-            text: `พี่ตัวตลกแจกลูกโป่งให้น้อง ๆ ${bags} กลุ่ม กลุ่มละ ${balloons} ลูก พี่ตัวตลกแจกลูกโป่งไปทั้งหมดกี่ลูก?`,
-            a: bags, b: balloons, unit: 'ลูก'
-          };
-        },
-        () => {
-          const trays = rand(3, 6);
-          const icecreams = rand(12, 20);
-          return {
-            text: `ตู้ไอศกรีมมี ${trays} ชั้น แต่ละชั้นวางไอศกรีมไว้ ${icecreams} แท่ง ในตู้มีไอศกรีมทั้งหมดกี่แท่ง?`,
-            a: trays, b: icecreams, unit: 'แท่ง'
-          };
-        },
-        () => {
-          const rows = rand(4, 8);
-          const ducks = rand(5, 9);
-          return {
-            text: `ซุ้มตักเป็ดจัดเป็ดยางเป็นแถว ${rows} แถว แถวละ ${ducks} ตัว มีเป็ดยางทั้งหมดกี่ตัว?`,
-            a: rows, b: ducks, unit: 'ตัว'
-          };
-        },
-        () => {
-          const packs = rand(4, 9);
-          const stickers = rand(11, 18);
-          return {
-            text: `แก้วตาซื้อสติกเกอร์สวนสนุก ${packs} ซอง ซองละ ${stickers} ดวง แก้วตาได้สติกเกอร์ทั้งหมดกี่ดวง?`,
-            a: packs, b: stickers, unit: 'ดวง'
+            text: `ฝ่ายจัดงานสั่งน้ำดื่มมาแจกนักท่องเที่ยว ${boxes} ลัง ลังละ ${perBox} ขวด มีน้ำดื่มทั้งหมดกี่ขวด?`,
+            ans, unit: 'ขวด',
+            hint: `<strong>ประโยคสัญลักษณ์:</strong> ${boxes} × ${perBox} = ⬜`
           };
         }
       ];
 
-      const picked = shuffle(templates).slice(0, TOTAL_QUESTIONS);
-      return picked.map(fn => {
+      // Pool 2: โจทย์ปัญหา 2 ขั้นตอน (ตัวชี้วัด ค 1.1 ป.3/9)
+      const twoStepTemplates = [
+        () => {
+          const adultPrice = rand(150, 250);
+          const adultQty = rand(2, 4);
+          const childCost = rand(80, 140);
+          const part1 = adultPrice * adultQty;
+          const ans = part1 + childCost;
+          return {
+            text: `ตั๋วเข้าสวนสนุกผู้ใหญ่ใบละ ${fmt(adultPrice)} บาท ซื้อตั๋วผู้ใหญ่ ${adultQty} ใบ และซื้อตั๋วเด็กอีก 1 ใบ ราคา ${childCost} บาท ต้องจ่ายเงินทั้งหมดกี่บาท?`,
+            ans, unit: 'บาท',
+            hint: `<strong>โจทย์ 2 ขั้นตอน:</strong><br>ขั้นที่ 1 หาค่าตั๋วผู้ใหญ่: ${fmt(adultPrice)} × ${adultQty} = ${fmt(part1)} บาท<br>ขั้นที่ 2 รวมกับค่าตั๋วเด็ก: ${fmt(part1)} + ${childCost} = <strong>${fmt(ans)}</strong> บาท`
+          };
+        },
+        () => {
+          const budget = rand(1, 2) * 1000;
+          const price = rand(125, 240);
+          const qty = rand(3, 4);
+          const spent = price * qty;
+          const ans = budget - spent;
+          return {
+            text: `คุณแม่มีเงิน ${fmt(budget)} บาท ซื้อหมวกที่ระลึกให้ลูก ๆ ${qty} ใบ ใบละ ${fmt(price)} บาท คุณแม่จะเหลือเงินกี่บาท?`,
+            ans, unit: 'บาท',
+            hint: `<strong>โจทย์ 2 ขั้นตอน:</strong><br>ขั้นที่ 1 หาเงินที่จ่ายไป: ${fmt(price)} × ${qty} = ${fmt(spent)} บาท<br>ขั้นที่ 2 หาเงินทอน: ${fmt(budget)} − ${fmt(spent)} = <strong>${fmt(ans)}</strong> บาท`
+          };
+        },
+        () => {
+          const packs = rand(12, 24);
+          const perPack = rand(15, 25);
+          const given = rand(45, 95);
+          const total = packs * perPack;
+          const ans = total - given;
+          return {
+            text: `พี่ตัวตลกมีลูกโป่ง ${packs} ถุง ถุงละ ${perPack} ลูก นำไปแจกเด็ก ๆ ในงาน ${given} ลูก พี่ตัวตลกเหลือลูกโป่งกี่ลูก?`,
+            ans, unit: 'ลูก',
+            hint: `<strong>โจทย์ 2 ขั้นตอน:</strong><br>ขั้นที่ 1 หาลูกโป่งทั้งหมด: ${packs} × ${perPack} = ${fmt(total)} ลูก<br>ขั้นที่ 2 หักส่วนที่แจกไป: ${fmt(total)} − ${given} = <strong>${fmt(ans)}</strong> ลูก`
+          };
+        },
+        () => {
+          const p1 = rand(35, 65);
+          const q1 = rand(4, 8);
+          const p2 = rand(25, 45);
+          const q2 = rand(3, 6);
+          const c1 = p1 * q1;
+          const c2 = p2 * q2;
+          const ans = c1 + c2;
+          return {
+            text: `ร้านขนมขายป๊อปคอร์น ${q1} กล่อง ราคากล่องละ ${p1} บาท และขายสายไหม ${q2} ไม้ ราคาไม้ละ ${p2} บาท ร้านค้าได้เงินทั้งหมดกี่บาท?`,
+            ans, unit: 'บาท',
+            hint: `<strong>โจทย์ 2 ขั้นตอน:</strong><br>ขั้นที่ 1 ค่าป๊อปคอร์น: ${q1} × ${p1} = ${fmt(c1)} บาท<br>ขั้นที่ 2 ค่าสายไหม: ${q2} × ${p2} = ${fmt(c2)} บาท<br>ขั้นที่ 3 นำมารวมกัน: ${fmt(c1)} + ${fmt(c2)} = <strong>${fmt(ans)}</strong> บาท`
+          };
+        }
+      ];
+
+      const picked1 = shuffle(oneStepTemplates).slice(0, 4);
+      const picked2 = shuffle(twoStepTemplates).slice(0, 4);
+      const combined = [...picked1, ...picked2];
+
+      return combined.map((fn, idx) => {
         const item = fn();
-        const ans = item.a * item.b;
         return {
-          label: '🎠 ม้าหมุนโจทย์หรรษา',
-          text: item.text,
+          label: idx < 4 ? '🎠 ด่านที่ 4 • โจทย์ปัญหาการคูณ 1 ขั้นตอน' : '🎠 ด่านที่ 4 • โจทย์ปัญหา 2 ขั้นตอน (สสวท.)',
+          textHTML: item.text,
           isWord: true,
-          answer: ans,
+          answer: item.ans,
           unit: item.unit,
-          choices: makeChoices(ans, ans > 80 ? 'twoDigit' : 'basic'),
-          hint: `โจทย์ถามหาจำนวนทั้งหมด ให้ใช้ <strong>การคูณ</strong>:<br>เขียนเป็นประโยคสัญลักษณ์ได้ว่า <strong>${item.a} × ${item.b} = ?</strong>`
+          choices: makeChoices(item.ans),
+          hint: item.hint
         };
       });
+    }
+
+    // ---------- SCRATCHPAD CANVAS ----------
+    const scratchCanvas = document.getElementById('scratch-canvas');
+    const sCtx = scratchCanvas.getContext('2d');
+    let drawing = false;
+
+    function resizeScratchpad() {
+      const rect = scratchCanvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      scratchCanvas.width = rect.width;
+      scratchCanvas.height = rect.height;
+      sCtx.lineWidth = 3;
+      sCtx.lineCap = 'round';
+      sCtx.strokeStyle = '#1e40af';
+    }
+
+    function getPos(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    scratchCanvas.addEventListener('mousedown', (e) => {
+      drawing = true;
+      const pos = getPos(e);
+      sCtx.beginPath();
+      sCtx.moveTo(pos.x, pos.y);
+    });
+    scratchCanvas.addEventListener('mousemove', (e) => {
+      if (!drawing) return;
+      const pos = getPos(e);
+      sCtx.lineTo(pos.x, pos.y);
+      sCtx.stroke();
+    });
+    window.addEventListener('mouseup', () => { drawing = false; });
+
+    scratchCanvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      drawing = true;
+      const pos = getPos(e);
+      sCtx.beginPath();
+      sCtx.moveTo(pos.x, pos.y);
+    }, { passive: false });
+    scratchCanvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (!drawing) return;
+      const pos = getPos(e);
+      sCtx.lineTo(pos.x, pos.y);
+      sCtx.stroke();
+    }, { passive: false });
+    window.addEventListener('touchend', () => { drawing = false; });
+
+    function toggleScratchpad() {
+      playSound('click');
+      const box = document.getElementById('scratchpad-box');
+      box.classList.toggle('show');
+      if (box.classList.contains('show')) {
+        setTimeout(resizeScratchpad, 20);
+      }
+    }
+
+    function clearScratchpad() {
+      playSound('click');
+      sCtx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
     }
 
     // ---------- GAMEPLAY ----------
@@ -1273,12 +1628,17 @@
         questions = generateCoasterQuestions();
         document.getElementById('stage-ride-icon').textContent = '🎢';
         document.getElementById('stage-rider').textContent = '🚋';
+      } else if (mode === 'balloon') {
+        questions = generateBalloonQuestions();
+        document.getElementById('stage-ride-icon').textContent = '🎯';
+        document.getElementById('stage-rider').textContent = '🎈';
       } else {
         questions = generateCarouselQuestions();
         document.getElementById('stage-ride-icon').textContent = '🎠';
         document.getElementById('stage-rider').textContent = '🦄';
       }
 
+      document.getElementById('scratchpad-box').classList.remove('show');
       showScreen('game-screen');
       renderQuestion();
     }
@@ -1299,12 +1659,14 @@
 
       document.getElementById('question-label').textContent = q.label;
       const qTextEl = document.getElementById('question-text');
-      qTextEl.textContent = q.text;
+      qTextEl.innerHTML = q.textHTML;
       qTextEl.className = q.isWord ? 'question-text word-problem' : 'question-text';
 
       const hintBox = document.getElementById('hint-box');
       hintBox.innerHTML = q.hint;
       hintBox.classList.remove('show');
+
+      clearScratchpad();
 
       const fb = document.getElementById('feedback-banner');
       fb.className = 'feedback-banner';
@@ -1315,7 +1677,8 @@
       q.choices.forEach(val => {
         const btn = document.createElement('button');
         btn.className = 'choice-btn';
-        btn.textContent = q.unit ? `${val} ${q.unit}` : val;
+        btn.dataset.val = val;
+        btn.textContent = q.unit ? `${fmt(val)} ${q.unit}` : fmt(val);
         btn.onclick = () => checkAnswer(val, btn);
         grid.appendChild(btn);
       });
@@ -1343,7 +1706,7 @@
         score++;
         streak++;
         const bonus = streak >= 3 ? 5 : 0;
-        const gained = 10 + bonus;
+        const gained = 15 + bonus; // ให้ตั๋วเพิ่มขึ้นตามความยาก สสวท.
         earnedTickets += gained;
         state.tickets += gained;
         saveState();
@@ -1361,12 +1724,11 @@
         streak = 0;
 
         allBtns.forEach(b => {
-          const numVal = parseInt(b.textContent, 10);
-          if (numVal === q.answer) b.classList.add('correct');
+          if (Number(b.dataset.val) === q.answer) b.classList.add('correct');
         });
 
         fb.className = 'feedback-banner err';
-        fb.textContent = `ยังไม่ถูกจ้า คำตอบที่ถูกคือ ${q.answer}${q.unit ? ' ' + q.unit : ''} สู้ ๆ ข้อต่อไปนะ!`;
+        fb.textContent = `ยังไม่ถูกจ้า คำตอบที่ถูกคือ ${fmt(q.answer)}${q.unit ? ' ' + q.unit : ''} ลองดูวิธีคิดในตัวช่วยได้นะ!`;
       }
 
       document.getElementById('streak-badge').textContent = `🔥 ต่อเนื่อง: ${streak}`;
@@ -1378,7 +1740,7 @@
         } else {
           finishGame();
         }
-      }, 1500);
+      }, 1700);
     }
 
     function finishGame() {
@@ -1388,19 +1750,19 @@
 
       let stars = '⭐';
       let title = 'พยายามได้ดีมาก!';
-      let msg = 'ลองฝึกบ่อย ๆ แล้วกลับมาเล่นใหม่นะคนเก่ง';
+      let msg = 'ลองใช้กระดาษทดเลขและฝึกทำบ่อย ๆ จะเก่งขึ้นแน่นอน!';
       let emoji = '🎈';
 
       if (score === TOTAL_QUESTIONS) {
         stars = '⭐⭐⭐';
-        title = 'สุดยอดแชมป์สวนสนุก!';
-        msg = 'ตอบถูกครบทุกข้อเลย เก่งเรื่องการคูณสุด ๆ!';
+        title = 'สุดยอดอัจฉริยะ สสวท. ป.3!';
+        msg = 'ตอบถูกครบทุกข้อเลย เก่งเรื่องการคูณขั้นเทพ!';
         emoji = '🏆';
         launchConfetti();
       } else if (score >= 6) {
         stars = '⭐⭐⭐';
         title = 'เก่งมากเลย!';
-        msg = 'หนูเข้าใจเรื่องการคูณเป็นอย่างดีเยี่ยม!';
+        msg = 'หนูเข้าใจการคูณระดับ ป.3 เป็นอย่างดีเยี่ยม!';
         emoji = '🎉';
         launchConfetti();
       } else if (score >= 4) {
@@ -1415,7 +1777,7 @@
       document.getElementById('result-stars').textContent = stars;
       document.getElementById('result-message').textContent = msg;
       document.getElementById('res-correct').textContent = `${score} / ${TOTAL_QUESTIONS}`;
-      document.getElementById('res-tickets').textContent = `+${earnedTickets} 🎟️`;
+      document.getElementById('res-tickets').textContent = `+${fmt(earnedTickets)} 🎟️`;
     }
 
     // ---------- PRIZE SHOP ----------
@@ -1426,7 +1788,7 @@
     }
 
     function renderShop() {
-      document.getElementById('shop-tickets').textContent = state.tickets;
+      document.getElementById('shop-tickets').textContent = fmt(state.tickets);
       const grid = document.getElementById('shop-grid');
       grid.innerHTML = '';
 
